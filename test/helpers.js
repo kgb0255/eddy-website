@@ -1,8 +1,9 @@
 import { readFileSync, existsSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
+import { join, sep } from 'node:path'
 import { JSDOM } from 'jsdom'
 
-export const SITE = fileURLToPath(new URL('../site/', import.meta.url))
+// From the project root, where vitest runs: under jsdom, import.meta.url is not a file address.
+export const SITE = join(process.cwd(), 'site') + sep
 export const PAGES = ['index.html', 'releases.html']
 
 /** A page of the site as a document, without running its scripts. */

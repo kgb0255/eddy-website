@@ -57,24 +57,7 @@
   </div>
 </footer>
 
-<script>
-  // The switch in the bar: the other of what is showing now, remembered for next time.
-  document.getElementById('theme-switch').addEventListener('click', function () {
-    var root = document.documentElement
-    var now = root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
-    var next = now === 'light' ? 'dark' : 'light'
-    root.setAttribute('data-theme', next)
-    try { localStorage.setItem('eddy-site-theme', next) } catch (e) {}
-  })
-</script>
-<script>
-  // A link to one release (the app's "What's new") opens that entry, wherever it is in the list.
-  function openLinked() {
-    var entry = location.hash.length > 1 && document.getElementById(location.hash.slice(1))
-    if (entry && entry.tagName === 'DETAILS') { entry.open = true; entry.scrollIntoView() }
-  }
-  openLinked()
-  addEventListener('hashchange', openLinked)
-</script>
+<!-- Black / white and links to one release: assets/js/releases.js, tested in test/. -->
+<script type="module" src="assets/js/releases.js"></script>
 </body>
 </html>

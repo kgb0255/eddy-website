@@ -131,6 +131,10 @@ mark {
   cursor: default; pointer-events: none;
 }
 .button svg { width: 18px; height: 18px; }
+/* The other Mac's build: a quiet link under the button, so the hero keeps one primary action. */
+.other-download { color: var(--muted); font-size: 14px; text-underline-offset: 3px; transition: color 150ms var(--ease); }
+.other-download:hover { color: var(--fg); }
+.other-download[hidden] { display: none; }
 .fine { color: var(--muted); font-size: 13px; line-height: 20px; max-width: 32rem; }
 .fine:empty { display: none; }
 .fine strong { color: var(--fg); font-weight: 500; }

@@ -2,6 +2,7 @@
 // screen reader need, and one top bar shared by both pages.
 import { describe, expect, it } from 'vitest'
 import { PAGES, exists, page } from './helpers.js'
+import { STORAGE_KEY } from '../site/assets/js/theme.js'
 
 const isExternal = (url) => /^(https?:|mailto:)/.test(url)
 
@@ -32,6 +33,14 @@ describe.each(PAGES)('%s', (name) => {
       const target = file ? page(file) : doc
       expect(target.getElementById(id), a.getAttribute('href')).not.toBeNull()
     }
+  })
+
+  it('keeps code in modules: one inline script that paints the stored theme first, then the page module', () => {
+    const scripts = [...doc.querySelectorAll('script')]
+    const inline = scripts.filter((s) => !s.src)
+    expect(inline.length).toBe(1)
+    expect(inline[0].textContent).toContain(`'${STORAGE_KEY}'`)
+    expect(scripts.filter((s) => s.type === 'module' && s.getAttribute('src')?.startsWith('assets/js/')).length).toBe(1)
   })
 
   it('gives every image a text alternative and every button a name', () => {
