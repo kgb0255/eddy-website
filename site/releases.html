@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Eddy: release notes</title>
+<meta name="description" content="What changed in each version of Eddy." />
+<link rel="icon" href="assets/icon.png" />
+<script>
+  // The reader's choice of black or white, applied before the page is drawn so it never flashes the other.
+  try { var t = localStorage.getItem('eddy-site-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t) } catch (e) {}
+</script>
+<link rel="stylesheet" href="assets/site.css" />
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/icon.png" alt="" />Eddy</a>
+    <nav>
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#features">Features</a>
+      <a href="index.html#privacy">Privacy</a>
+      <a href="releases.html" aria-current="page">Release notes</a>
+      <a class="keep" href="index.html#download">Download</a>
+    </nav>
+    <button class="theme-switch" id="theme-switch" type="button" aria-label="Switch between black and white" title="Switch between black and white">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="wrap notes-page" id="top">
+  <h1>Release notes</h1>
+
+  <!-- A release is one <details class="release" id="v1.2.3">, added above the others. Every entry starts folded:
+       the line always shown is the version and, beside it, the release in a few words; the detail is the list
+       inside. The app's update notice links to the id, which opens that entry. -->
+  <details class="release" id="v0.1.0">
+    <summary class="release-head">
+      <h2><span class="ver">0.1.0</span><span class="tldr">The first release</span></h2>
+    </summary>
+    <ul>
+      <li><strong>Read any PDF</strong>, from disk or from arXiv, and ask about a passage, a figure or an equation.</li>
+      <li><strong>Questions in trees</strong>: every follow-up hangs off the answer it came from, as a stack or as trees.</li>
+      <li><strong>Memos and notes</strong> of your own on each document, with math; in the sidebar or in a window of their own.</li>
+      <li><strong>The arXiv feed</strong>, a plugin: the newest submissions in the categories you follow.</li>
+      <li><strong>Bring your own model</strong>: an API key, a Claude or ChatGPT plan, or a local model server.</li>
+    </ul>
+  </details>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Kyubin “James” Kwon. All rights reserved.</span>
+    <span><a href="index.html">Eddy</a></span>
+  </div>
+</footer>
+
+<script>
+  // The switch in the bar: the other of what is showing now, remembered for next time.
+  document.getElementById('theme-switch').addEventListener('click', function () {
+    var root = document.documentElement
+    var now = root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+    var next = now === 'light' ? 'dark' : 'light'
+    root.setAttribute('data-theme', next)
+    try { localStorage.setItem('eddy-site-theme', next) } catch (e) {}
+  })
+</script>
+<script>
+  // A link to one release (the app's "What's new") opens that entry, wherever it is in the list.
+  function openLinked() {
+    var entry = location.hash.length > 1 && document.getElementById(location.hash.slice(1))
+    if (entry && entry.tagName === 'DETAILS') { entry.open = true; entry.scrollIntoView() }
+  }
+  openLinked()
+  addEventListener('hashchange', openLinked)
+</script>
+</body>
+</html>
