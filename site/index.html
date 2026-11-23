@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Eddy: read any PDF, and ask about it in trees</title>
+<meta name="description" content="Eddy is a Mac app for documents you need to actually understand. Select a passage and ask about it; follow-ups branch off the answer instead of piling up in one chat." />
+<link rel="icon" href="assets/icon.png" />
+<script>
+  // The reader's choice of black or white, applied before the page is drawn so it never flashes the other.
+  try { var t = localStorage.getItem('eddy-site-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t) } catch (e) {}
+</script>
+<link rel="stylesheet" href="assets/site.css" />
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/icon.png" alt="" />Eddy</a>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#privacy">Privacy</a>
+      <a href="releases.html">Release notes</a>
+      <a class="keep" href="#download">Download</a>
+    </nav>
+    <button class="theme-switch" id="theme-switch" type="button" aria-label="Switch between black and white" title="Switch between black and white">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero" id="download">
+    <div>
+      <h1>Read any PDF, and <mark>ask about it</mark> in trees</h1>
+      <p class="lede">A Mac app for documents you need to actually understand. Select a passage and ask; each follow-up branches off the answer instead of piling up in one long chat.</p>
+      <div class="cta">
+        <a class="button" id="download-button" href="#" aria-disabled="true">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 9 10 13.5 14.5 9M4 16.5h12"/></svg>
+          <span id="download-label">Download coming soon</span>
+        </a>
+        <a class="other-download" id="download-other" href="#" hidden></a>
+        <span class="fine" id="download-fine"></span>
+        <span class="fine"><strong>Requirements.</strong> A Mac, Apple Silicon or Intel. Access to a model: an API key, a Claude or ChatGPT plan, or a local model server such as Ollama.</span>
+        <!-- How to install, folded away under the requirements: the same fold as an entry of the release notes. -->
+        <details class="fold" id="install">
+          <summary class="fold-head">How to install</summary>
+          <ol class="how">
+              <li><strong>Download Eddy</strong> and open the disk image.
+                <p>Drag Eddy into your Applications folder, then open it from there.</p></li>
+              <li><strong>Connect a model.</strong>
+                <p>Open Settings (<kbd>⌘,</kbd>) and choose Connect. Use an API key from Anthropic, OpenAI or a compatible provider, or sign in with your own Claude or ChatGPT plan. Eddy has no model of its own, and your key stays on your Mac.</p></li>
+              <li><strong>Drop in a PDF and ask.</strong>
+                <p>The first launch walks you through the controls. After that: select a passage, press <kbd>⌘E</kbd>.</p></li>
+            </ol>
+          <div class="note" id="first-open">
+              <h3>The first time you open it</h3>
+              <p>This early build is not yet signed with Apple, so macOS will stop it once. Open <strong>System Settings → Privacy &amp; Security</strong>, find the line about Eddy, and choose <strong>Open Anyway</strong>. You only do this the first time.</p>
+              <p>A signed build, which opens without this step, is planned.</p>
+            </div>
+        </details>
+      </div>
+    </div>
+    <div class="demo">
+<!-- One demo in each of Eddy's themes; the script at the foot of the page shows the one that matches the page. -->
+      <video id="demo-video" autoplay muted loop playsinline poster="assets/demo-poster.jpg" src="assets/demo.mp4" aria-label="From the home screen: the arXiv feed, opening a paper, asking about a passage, following up from words in the answers, asking about an equation with a box, the questions as trees, a memo, and notes with math"></video>
+    </div>
+  </div>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>One question leads to the next</h2>
+      <p class="sub">Understanding something hard is rarely one question. Eddy keeps every line of thought on its own branch, so you can go deep on one point and still find your way back.</p>
+      <div class="steps">
+        <div class="step">
+          <h3>Select what puzzles you</h3>
+          <p>Highlight a sentence in the PDF, or draw a box around a figure or an equation, and press <kbd>Ask</kbd>.</p>
+        </div>
+        <div class="step">
+          <h3>Ask again, about the answer</h3>
+          <p>Select any phrase in the answer to ask about that, or press <kbd>Simpler</kbd>, <kbd>Example</kbd> or <kbd>Why?</kbd> for a quick follow-up.</p>
+        </div>
+        <div class="step">
+          <h3>Keep the whole tree</h3>
+          <p>Each follow-up hangs off the answer it came from. Every passage you asked about stays highlighted, one click from its questions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>Built for reading closely</h2>
+      <p class="sub">The model reads the whole document with you, and everything you make stays in plain files on your Mac.</p>
+      <div class="features">
+        <div class="feature">
+          <h3>Questions branch, they don't pile up</h3>
+          <p>A side question never muddles the main one: each branch is answered with only its own path in view.</p>
+        </div>
+        <div class="feature">
+          <h3>The model reads the whole document</h3>
+          <p>Every question carries the full text. For an arXiv paper Eddy uses the LaTeX source, so equations arrive intact and are typeset in the paper's own notation.</p>
+        </div>
+        <div class="feature">
+          <h3>Eddy places your question</h3>
+          <p>Type a question and Eddy decides which earlier one it follows from, or starts a new tree, and tells you where it went.</p>
+        </div>
+        <div class="feature">
+          <h3>Notes and memos of your own</h3>
+          <p>A page of notes per document, with formulas typeset as you type, and memos pinned to any passage. Neither is ever sent to the model.</p>
+        </div>
+        <div class="feature">
+          <h3>Explanations that adapt to you</h3>
+          <p>Tell Eddy how you like things explained. If you let it, it also learns: short or full, example first or precise first, from how its answers land with you.</p>
+        </div>
+        <div class="feature">
+          <h3>Your files, your keys</h3>
+          <p>One folder per document: PDF, JSON, Markdown. No account, no sync, no telemetry. Works with Claude, OpenAI, a gateway, or a model running on your own machine.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="wrap">
+      <h2>What leaves your Mac</h2>
+      <p class="sub">Your documents and your questions go only to the model provider you connected yourself. Once a day Eddy also asks this site whether a newer version exists; that request says nothing about you or your documents.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Kyubin “James” Kwon. All rights reserved.</span>
+    <span><a href="releases.html">Release notes</a></span>
+    <span id="version-line"></span>
+  </div>
+</footer>
+
+<!-- Black / white and the download button: assets/js/index.js, tested in test/. A release is latest.json beside this page. -->
+<script type="module" src="assets/js/index.js"></script>
+</body>
+</html>
