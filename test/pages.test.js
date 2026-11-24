@@ -43,6 +43,11 @@ describe.each(PAGES)('%s', (name) => {
     expect(scripts.filter((s) => s.type === 'module' && s.getAttribute('src')?.startsWith('assets/js/')).length).toBe(1)
   })
 
+  it('calls Eddy an app, not a Mac app: it is not only for the Mac', () => {
+    const text = doc.body.textContent + ' ' + doc.title + ' ' + (doc.querySelector('meta[name="description"]')?.content ?? '')
+    expect(text).not.toMatch(/\bMac app\b/i)
+  })
+
   it('gives every image a text alternative and every button a name', () => {
     for (const img of doc.querySelectorAll('img')) expect(img.hasAttribute('alt'), img.outerHTML).toBe(true)
     for (const b of doc.querySelectorAll('button')) {
