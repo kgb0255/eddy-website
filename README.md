@@ -1,6 +1,6 @@
 # eddy-website
 
-The website for [Eddy](https://github.com/kgb0255/eddy), the Mac app for reading PDFs and asking about them in trees, and the place Eddy's releases are published.
+The website for [Eddy](https://github.com/kgb0255/eddy), the app for reading PDFs and asking about them in trees, and the place Eddy's releases are published.
 
 It is two static pages with no build step: what is in `site/` is what is served.
 
