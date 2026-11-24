@@ -36,7 +36,7 @@ Changes are test first: a failing test that says what the page should do, then t
 
 ## How the download works
 
-The button reads `latest.json` beside the page. With no feed, or one that is not a release, it says "Download coming soon". With a release, it offers the Apple Silicon build as the button and the Intel build as the link under it, both attached to that version's release here (`releases/download/v<version>/Eddy-<version>-<arch>.dmg`). Eddy's update check reads the same file, by the same rules (`eddy/src/shared/updates.ts`, `parseManifest`); `test/release.test.js` holds the site to them.
+The download section reads `latest.json` beside the page. With no feed, or one that is not a release, it says "Download coming soon" and lists every device as coming. With a release, the button is the build for the reader's own device (`detectPlatform`): the Apple Silicon disk image on a Mac, with the Intel one under it; the Windows installer on Windows; the App Store on an iPhone or iPad. When their device has no build yet it is the Mac's. Under it, each of macOS, Windows and iPhone / iPad has its builds or "Coming soon". Files are attached to that version's release here (`releases/download/v<version>/Eddy-<version>-<arch>.dmg`, `…-x64-setup.exe`); iPhone and iPad come from the App Store page the feed names. Eddy's update check reads the same file, by the same rules (`eddy/src/shared/updates.ts`, `parseManifest`); `test/release.test.js` holds the site to them.
 
 ## Publishing
 

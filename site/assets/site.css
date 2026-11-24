@@ -136,6 +136,12 @@ mark {
 .other-download:hover { color: var(--fg); }
 .other-download[hidden] { display: none; }
 .fine { color: var(--muted); font-size: 13px; line-height: 20px; max-width: 32rem; }
+/* Every device and its builds: a quiet list, one row each, the name in the text colour and the rest muted. */
+.platforms { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 4px; font-size: 13px; line-height: 20px; color: var(--muted); }
+.platforms li { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.platforms .platform-name { color: var(--fg); min-width: 120px; }
+.platforms a { color: var(--muted); text-underline-offset: 3px; transition: color 150ms var(--ease); }
+.platforms a:hover { color: var(--fg); }
 .fine:empty { display: none; }
 .fine strong { color: var(--fg); font-weight: 500; }
 
