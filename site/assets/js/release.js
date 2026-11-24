@@ -1,7 +1,8 @@
 // The release feed, latest.json, read the way Eddy's update check reads it (eddy/src/shared/updates.ts,
-// parseManifest): a version and a safe address, or nothing. The site adds what the app does not need: a
-// disk image for each kind of Mac, at a fixed name on this repository's release for that version.
-// Pure: no page, no network, so it is tested on its own.
+// parseManifest): a version and a safe address, or nothing. The site adds what the app does not need: where
+// each device's build is. Every release has the Mac's two disk images; a Windows installer joins when the
+// feed says `"windows": true`, and iPhone / iPad when it names the App Store page in `"ios"`. Files are on
+// this repository's release for that version, at fixed names. Pure: no page, no network.
 
 /** The repository whose releases carry the disk images. */
 export const REPO = 'kgb0255/eddy-website'
@@ -10,6 +11,13 @@ export const REPO = 'kgb0255/eddy-website'
 export const ARCHES = [
   { id: 'arm64', label: 'Apple Silicon' },
   { id: 'x64', label: 'Intel' }
+]
+
+/** The devices the download section lists, in its order. */
+export const PLATFORMS = [
+  { id: 'mac', label: 'macOS' },
+  { id: 'windows', label: 'Windows' },
+  { id: 'ios', label: 'iPhone and iPad' }
 ]
 
 const VERSION = /^(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?$/
@@ -57,6 +65,25 @@ export function downloadUrl(version, arch) {
   return `https://github.com/${REPO}/releases/download/v${version}/Eddy-${version}-${arch}.dmg`
 }
 
+/** Where the Windows installer is, on the release of that version. */
+export function windowsUrl(version) {
+  return `https://github.com/${REPO}/releases/download/v${version}/Eddy-${version}-x64-setup.exe`
+}
+
+/** The App Store (or TestFlight) page for iPhone and iPad, or null: apps there are not downloaded as files. */
+export function appStoreUrl(url) {
+  if (!isSafeUrl(url)) return null
+  return ['apps.apple.com', 'testflight.apple.com'].includes(new URL(url).hostname) ? url : null
+}
+
+/** Which device the reader is on. An iPad asking for the desktop site says Macintosh but has a touch screen. */
+export function detectPlatform(userAgent = '', maxTouchPoints = 0) {
+  if (/iPhone|iPad|iPod/.test(userAgent)) return 'ios'
+  if (/Macintosh/.test(userAgent)) return maxTouchPoints > 1 ? 'ios' : 'mac'
+  if (/Windows/.test(userAgent)) return 'windows'
+  return 'other'
+}
+
 /**
  * What the feed says, or null when it is not a release to offer: it must name a version and a safe address,
  * as the app requires. Release notes, a date and sizes that cannot be trusted are left out.
@@ -67,18 +94,31 @@ export function parseFeed(json) {
   const version = json.version.trim().replace(/^v/, '')
   const date = typeof json.date === 'string' && /^\d{4}-\d{2}-\d{2}/.test(json.date) ? json.date.slice(0, 10) : ''
   const sizes = json.size && typeof json.size === 'object' ? json.size : {}
-  const downloads = ARCHES.map(({ id, label }) => ({
-    arch: id,
-    label,
-    url: downloadUrl(version, id),
-    ...(typeof sizes[id] === 'string' && sizes[id].trim() ? { size: sizes[id].trim() } : {})
-  }))
+  const sized = (key) => (typeof sizes[key] === 'string' && sizes[key].trim() ? { size: sizes[key].trim() } : {})
+  const store = appStoreUrl(json.ios)
+  const links = {
+    mac: ARCHES.map(({ id, label }) => ({ label, url: downloadUrl(version, id), ...sized(id) })),
+    windows: json.windows === true ? [{ label: 'Windows', url: windowsUrl(version), ...sized('windows') }] : [],
+    ios: store ? [{ label: 'App Store', url: store }] : []
+  }
   return {
     version,
     ...(date ? { date } : {}),
     ...(isSafeUrl(json.notes) ? { notesUrl: json.notes } : {}),
-    downloads
+    platforms: PLATFORMS.map(({ id, label }) => ({ id, label, available: links[id].length > 0, links: links[id] }))
   }
+}
+
+/**
+ * The download button: the build for the reader's own device when there is one, else the Mac's Apple Silicon
+ * build (every release has it), for a reader on another device to pass on or to see what is out.
+ */
+export function mainDownload(release, platformId) {
+  const own = release.platforms.find((p) => p.id === platformId && p.available)
+  const platform = own ?? release.platforms.find((p) => p.id === 'mac')
+  const [first] = platform.links
+  const label = platform.id === 'ios' ? 'Get it on the App Store' : 'Download for ' + first.label
+  return { platform: platform.id, label, url: first.url }
 }
 
 /** The line under the download button: which version, and when it came out. */

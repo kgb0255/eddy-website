@@ -20,30 +20,77 @@ const feed = {
   date: '2026-12-01'
 }
 
-describe('the download button', () => {
+describe('the download section', () => {
   beforeEach(() => load('index.html'))
+  const dmg = (arch) => `https://github.com/kgb0255/eddy-website/releases/download/v0.2.0/Eddy-0.2.0-${arch}.dmg`
+  const exe = 'https://github.com/kgb0255/eddy-website/releases/download/v0.2.0/Eddy-0.2.0-x64-setup.exe'
+  const APP_STORE = 'https://apps.apple.com/app/eddy/id1234567890'
+  const rows = () => [...document.querySelectorAll('#platforms li')].map((li) => ({
+    name: li.querySelector('.platform-name')?.textContent.trim(),
+    links: [...li.querySelectorAll('a')].map((a) => [a.textContent.trim(), a.getAttribute('href')]),
+    soon: li.querySelector('.platform-soon')?.textContent.trim() ?? null
+  }))
 
-  it('says the download is coming while there is no release', () => {
-    renderDownload(document, null)
+  it('says the download is coming while there is no release, and lists every device as coming', () => {
+    renderDownload(document, null, 'mac')
     const button = document.getElementById('download-button')
     expect(button.getAttribute('aria-disabled')).toBe('true')
     expect(button.textContent).toContain('Download coming soon')
     expect(document.getElementById('download-other').hidden).toBe(true)
     expect(document.getElementById('download-fine').textContent).toBe('')
+    expect(rows()).toEqual([
+      { name: 'macOS', links: [], soon: 'Coming soon' },
+      { name: 'Windows', links: [], soon: 'Coming soon' },
+      { name: 'iPhone and iPad', links: [], soon: 'Coming soon' }
+    ])
   })
 
-  it('offers the Apple Silicon build first and the Intel build beside it once a release is out', () => {
-    renderDownload(document, parseFeed(feed))
+  it('on a Mac: the Apple Silicon build, the Intel build under it, and every device listed', () => {
+    renderDownload(document, parseFeed(feed), 'mac')
     const button = document.getElementById('download-button')
     expect(button.hasAttribute('aria-disabled')).toBe(false)
-    expect(button.getAttribute('href')).toBe('https://github.com/kgb0255/eddy-website/releases/download/v0.2.0/Eddy-0.2.0-arm64.dmg')
+    expect(button.getAttribute('href')).toBe(dmg('arm64'))
     expect(button.textContent).toContain('Download for Apple Silicon')
     const other = document.getElementById('download-other')
     expect(other.hidden).toBe(false)
-    expect(other.getAttribute('href')).toBe('https://github.com/kgb0255/eddy-website/releases/download/v0.2.0/Eddy-0.2.0-x64.dmg')
+    expect(other.getAttribute('href')).toBe(dmg('x64'))
     expect(other.textContent).toContain('Intel')
     expect(document.getElementById('download-fine').textContent).toBe('Version 0.2.0 · 2026-12-01')
     expect(document.getElementById('version-line').textContent).toBe('Eddy 0.2.0, 2026-12-01')
+    expect(rows()).toEqual([
+      { name: 'macOS', links: [['Apple Silicon', dmg('arm64')], ['Intel', dmg('x64')]], soon: null },
+      { name: 'Windows', links: [], soon: 'Coming soon' },
+      { name: 'iPhone and iPad', links: [], soon: 'Coming soon' }
+    ])
+  })
+
+  it('on Windows: the Windows installer as the button, once there is one', () => {
+    renderDownload(document, parseFeed({ ...feed, windows: true }), 'windows')
+    const button = document.getElementById('download-button')
+    expect(button.getAttribute('href')).toBe(exe)
+    expect(button.textContent).toContain('Download for Windows')
+    expect(document.getElementById('download-other').hidden).toBe(true)
+    expect(rows()[1]).toEqual({ name: 'Windows', links: [['Download', exe]], soon: null })
+  })
+
+  it('on an iPhone or iPad: the App Store, once Eddy is there', () => {
+    renderDownload(document, parseFeed({ ...feed, ios: APP_STORE }), 'ios')
+    const button = document.getElementById('download-button')
+    expect(button.getAttribute('href')).toBe(APP_STORE)
+    expect(button.textContent).toContain('Get it on the App Store')
+    expect(rows()[2]).toEqual({ name: 'iPhone and iPad', links: [['App Store', APP_STORE]], soon: null })
+  })
+
+  it('on Windows before a Windows build: the Mac builds, with Windows still coming', () => {
+    renderDownload(document, parseFeed(feed), 'windows')
+    expect(document.getElementById('download-button').textContent).toContain('Download for Apple Silicon')
+    expect(rows()[1].soon).toBe('Coming soon')
+  })
+
+  it('says which build is which to a screen reader', () => {
+    renderDownload(document, parseFeed(feed), 'mac')
+    const list = document.getElementById('platforms')
+    expect(list.getAttribute('aria-label')).toBe('Eddy on each device')
   })
 })
 
