@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
-  "url": "https://kgb0255.github.io/eddy-website/#download",
-  "notes": "https://kgb0255.github.io/eddy-website/releases.html#v0.1.0",
+  "url": "https://eddy-website.jameskwon.workers.dev/#download",
+  "notes": "https://eddy-website.jameskwon.workers.dev/releases.html#v0.1.0",
   "date": "2026-12-01",
   "size": { "arm64": "142 MB", "x64": "149 MB" }
 }

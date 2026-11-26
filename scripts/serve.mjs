@@ -1,5 +1,5 @@
 // A static server for site/, for looking at the pages locally: `npm run serve`, then http://localhost:8080.
-// It serves files and nothing else; GitHub Pages does the same in production.
+// It serves files and nothing else; Cloudflare does the same in production.
 import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
 import { extname, join, normalize, sep } from 'node:path'

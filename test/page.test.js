@@ -15,8 +15,8 @@ function load(name) {
 
 const feed = {
   version: '0.2.0',
-  url: 'https://kgb0255.github.io/eddy-website/#download',
-  notes: 'https://kgb0255.github.io/eddy-website/releases.html#v0.2.0',
+  url: 'https://eddy-website.jameskwon.workers.dev/#download',
+  notes: 'https://eddy-website.jameskwon.workers.dev/releases.html#v0.2.0',
   date: '2026-12-01'
 }
 

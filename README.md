@@ -40,6 +40,12 @@ The download section reads `latest.json` beside the page. With no feed, or one t
 
 ## Publishing
 
-`.github/workflows/pages.yml` runs the tests and publishes `site/` to GitHub Pages on every push to `main`, at https://kgb0255.github.io/eddy-website/. It needs Settings → Pages → Source set to GitHub Actions once. Pages from a private repository needs a paid plan; once this repository is public it is free.
+Cloudflare publishes `site/` on every push to `main`, at https://eddy-website.jameskwon.workers.dev/. The site is a Worker that serves static files; `wrangler.jsonc` names the folder, and its `name` must stay the same as the Worker's name in Cloudflare. There is no build step.
+
+The site is behind Cloudflare Access for now: a visitor signs in before anything of it is served, and only approved people get through. Who is approved is set in Cloudflare, under Zero Trust → Access → Applications.
+
+`.github/workflows/ci.yml` runs the tests on pull requests and on pushes to `main`. Cloudflare publishes whatever is pushed, tests passing or not; to make a failing test stop a deployment, set the Worker's build command to `npm ci && npm test` in its build settings.
+
+This repository is private for now. Two things follow for the first release, both in RELEASING.md: the feed has to be let through the lock, and the disk images need an address the public can reach.
 
 Releasing is in [RELEASING.md](RELEASING.md).
