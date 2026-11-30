@@ -40,7 +40,7 @@ The download section reads `latest.json` beside the page. With no feed, or one t
 
 ## Publishing
 
-Cloudflare publishes `site/` on every push to `main`, at https://eddy-website.jameskwon.workers.dev/. The site is a Worker that serves static files; `wrangler.jsonc` names the folder, and its `name` must stay the same as the Worker's name in Cloudflare. There is no build step.
+Cloudflare publishes `site/` on every push to `main`, at https://eddy.jameskwon.workers.dev/. The site is a Worker that serves static files; `wrangler.jsonc` names the folder, and its `name` must stay the same as the Worker's name in Cloudflare. There is no build step.
 
 The site is behind Cloudflare Access for now: a visitor signs in before anything of it is served, and only approved people get through. Who is approved is set in Cloudflare, under Zero Trust → Access → Applications.
 

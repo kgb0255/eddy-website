@@ -9,8 +9,8 @@ import {
 
 const feed = {
   version: '0.2.0',
-  url: 'https://eddy-website.jameskwon.workers.dev/#download',
-  notes: 'https://eddy-website.jameskwon.workers.dev/releases.html#v0.2.0',
+  url: 'https://eddy.jameskwon.workers.dev/#download',
+  notes: 'https://eddy.jameskwon.workers.dev/releases.html#v0.2.0',
   date: '2026-12-01',
   size: { arm64: '142 MB', x64: '149 MB', windows: '130 MB' }
 }

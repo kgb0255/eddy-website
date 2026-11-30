@@ -25,7 +25,7 @@ The disk images must be named exactly `Eddy-<version>-arm64.dmg` and `Eddy-<vers
 
    ```sh
    gh release create v<version> --repo kgb0255/eddy-website \
-     --title "Eddy <version>" --notes "https://eddy-website.jameskwon.workers.dev/releases.html#v<version>" \
+     --title "Eddy <version>" --notes "https://eddy.jameskwon.workers.dev/releases.html#v<version>" \
      Eddy-<version>-arm64.dmg Eddy-<version>-x64.dmg
    ```
 
@@ -35,7 +35,7 @@ Publishing the release before the feed means the button never points at a disk i
 
 ## The first release only
 
-Eddy checks for updates only when its build names the feed. Before the first release, set `UPDATE_FEED` in `kgb0255/eddy`'s `src/shared/updates.ts` to `https://eddy-website.jameskwon.workers.dev/latest.json`, so the disk images you release carry it.
+Eddy checks for updates only when its build names the feed. Before the first release, set `UPDATE_FEED` in `kgb0255/eddy`'s `src/shared/updates.ts` to `https://eddy.jameskwon.workers.dev/latest.json`, so the disk images you release carry it.
 
 Two more things have to be settled before that release, because of how the site is hosted now:
 

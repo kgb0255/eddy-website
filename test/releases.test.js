@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest'
 import { page } from './helpers.js'
 import { compareVersions, parseFeed, parseVersion } from '../site/assets/js/release.js'
 
-const SITE_URL = 'https://eddy-website.jameskwon.workers.dev/'
+const SITE_URL = 'https://eddy.jameskwon.workers.dev/'
 const releases = page('releases.html')
 const entries = [...releases.querySelectorAll('details.release')]
 
