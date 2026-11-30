@@ -22,7 +22,7 @@ describe('where the builds are', () => {
     expect(REPO).toBe('kgb0255/eddy-website')
     expect(releaseFileUrl('0.2.0', 'arm64')).toBe('https://github.com/kgb0255/eddy-website/releases/download/v0.2.0/Eddy-0.2.0-arm64.dmg')
     expect(releaseFileUrl('0.2.0', 'x64')).toBe('https://github.com/kgb0255/eddy-website/releases/download/v0.2.0/Eddy-0.2.0-x64.dmg')
-    expect(windowsUrl('0.2.0')).toBe('https://github.com/kgb0255/eddy-website/releases/download/v0.2.0/Eddy-0.2.0-x64-setup.exe')
+    expect(windowsUrl('0.2.0', {})).toBe('https://github.com/kgb0255/eddy-website/releases/download/v0.2.0/Eddy-0.2.0-x64-setup.exe')
   })
 
   it('takes the testers\' copies while there are any, and the release\'s once there are none', () => {
@@ -30,6 +30,7 @@ describe('where the builds are', () => {
       if (TESTER_DOWNLOADS[arch]) expect(downloadUrl('0.2.0', arch)).toBe(TESTER_DOWNLOADS[arch])
       expect(downloadUrl('0.2.0', arch, {})).toBe(releaseFileUrl('0.2.0', arch))
     }
+    if (TESTER_DOWNLOADS.windows) expect(windowsUrl('0.2.0')).toBe(TESTER_DOWNLOADS.windows)
   })
 
   it('keeps the testers\' copies on Google Drive, at https addresses', () => {

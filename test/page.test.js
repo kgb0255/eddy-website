@@ -4,7 +4,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { read } from './helpers.js'
 import { loadRelease, openLinkedRelease, renderDownload, setupTheme } from '../site/assets/js/page.js'
-import { downloadUrl, parseFeed } from '../site/assets/js/release.js'
+import { downloadUrl, parseFeed, windowsUrl } from '../site/assets/js/release.js'
 import { STORAGE_KEY } from '../site/assets/js/theme.js'
 
 function load(name) {
@@ -23,7 +23,7 @@ const feed = {
 describe('the download section', () => {
   beforeEach(() => load('index.html'))
   const dmg = (arch) => downloadUrl('0.2.0', arch)
-  const exe = 'https://github.com/kgb0255/eddy-website/releases/download/v0.2.0/Eddy-0.2.0-x64-setup.exe'
+  const exe = windowsUrl('0.2.0')
   const APP_STORE = 'https://apps.apple.com/app/eddy/id1234567890'
   const rows = () => [...document.querySelectorAll('#platforms li')].map((li) => ({
     name: li.querySelector('.platform-name')?.textContent.trim(),

@@ -61,7 +61,7 @@ export function isSafeUrl(url) {
 }
 
 /**
- * While Eddy is with testers, its disk images are on Google Drive, shared with anyone who has the link, because
+ * While Eddy is with testers, its disk images and the Windows installer are on Google Drive, shared with anyone who has the link, because
  * this repository is private and its releases cannot be downloaded from outside it (2026-11-30). The links are
  * here, behind the site's sign-in, and never in latest.json, which anyone may fetch. Each stays the same from one
  * version to the next: in Drive, a new build is uploaded as a new version of the same file (Manage versions).
@@ -69,7 +69,8 @@ export function isSafeUrl(url) {
  */
 export const TESTER_DOWNLOADS = {
   arm64: 'https://drive.google.com/file/d/1QGknQ7cRPtOwR4128f7pXSjeQost-8UN/view',
-  x64: 'https://drive.google.com/file/d/1Wr5qUqCdOggxbU14U475J7-HMIBdP0Ay/view'
+  x64: 'https://drive.google.com/file/d/1Wr5qUqCdOggxbU14U475J7-HMIBdP0Ay/view',
+  windows: 'https://drive.google.com/file/d/1q_vNSqMyxEOINuvkILWUZU1EybQLDA27/view'
 }
 
 /** Where the disk image for one kind of Mac is on this repository's release of that version. */
@@ -82,9 +83,9 @@ export function downloadUrl(version, arch, tester = TESTER_DOWNLOADS) {
   return tester[arch] ?? releaseFileUrl(version, arch)
 }
 
-/** Where the Windows installer is, on the release of that version. */
-export function windowsUrl(version) {
-  return `https://github.com/${REPO}/releases/download/v${version}/Eddy-${version}-x64-setup.exe`
+/** Where the Windows installer is downloaded: the testers' copy while there is one, else the release's. */
+export function windowsUrl(version, tester = TESTER_DOWNLOADS) {
+  return tester.windows ?? `https://github.com/${REPO}/releases/download/v${version}/Eddy-${version}-x64-setup.exe`
 }
 
 /** The App Store (or TestFlight) page for iPhone and iPad, or null: apps there are not downloaded as files. */
