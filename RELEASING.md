@@ -33,11 +33,26 @@ The disk images must be named exactly `Eddy-<version>-arm64.dmg` and `Eddy-<vers
 
 Publishing the release before the feed means the button never points at a disk image that is not there yet.
 
-## The first release only
+## While Eddy is with testers
 
-Eddy checks for updates only when its build names the feed. Before the first release, set `UPDATE_FEED` in `kgb0255/eddy`'s `src/shared/updates.ts` to `https://eddy.jameskwon.workers.dev/latest.json`, so the disk images you release carry it.
+The site is locked by Cloudflare Access: only James's Cloudflare account and the emails in the `Testers` policy get in, with a one-time code sent to them. A second Access application lets everyone fetch `/latest.json` alone, so copies of Eddy can check for updates without signing in. The repository is private, so its GitHub releases cannot be downloaded by testers; the disk images are on Google Drive instead, shared with anyone who has the link, and the download section links to them (`TESTER_DOWNLOADS` in `site/assets/js/release.js`). Those links are only in the site, behind the lock, never in `latest.json`, which anyone can fetch.
 
-Two more things have to be settled before that release, because of how the site is hosted now:
+A tester release is steps 1 to 4 above, and then:
 
-- **Let the feed through the lock.** The site is behind Cloudflare Access, which answers anyone not signed in with a redirect to its sign-in page. Eddy's update check carries no credentials and refuses redirects, so `latest.json` has to be exempt from the lock, or no copy of Eddy will hear of an update.
-- **Decide where the disk images live.** The download section points at this repository's GitHub releases (`downloadUrl` in `site/assets/js/release.js`). The repository is private, and a private repository's release files cannot be downloaded by anyone outside it. Either the repository is public again by then, or the images go somewhere the public can reach and `downloadUrl`, `windowsUrl` and step 6 change with them.
+5. **Upload the disk images to Drive as new versions of the same files** (right-click the file → Manage versions → Upload new version), so the links stay the same. Uploading them as new files gives new links, and `TESTER_DOWNLOADS` must then change with them.
+6. **Commit and push** the release notes and `site/latest.json` to `main`. Cloudflare publishes them, and testers' copies of Eddy hear of the new version within a day.
+
+`npm run release` is not used while testing: it makes a GitHub release on this repository, which testers cannot download from.
+
+Tester builds are numbered below the first public version (0.1.0, 0.1.1, 0.2.0, …, then 1.0.0), so that every tester's copy is offered the public one.
+
+A tester opening the disk image for the first time is stopped by macOS, because Eddy is not signed: System Settings → Privacy & Security → Open Anyway. Tell them so when you send them the site's address.
+
+## The public release
+
+The feed's address stays the same, so testers' copies hear of the public version by themselves.
+
+1. Make this repository public. Before that, decide what to do about the real email address on the earliest commits.
+2. Take Cloudflare Access off the site, both the lock and the `/latest.json` bypass.
+3. Empty `TESTER_DOWNLOADS` in `site/assets/js/release.js`: the download links go back to this repository's releases.
+4. Release with steps 1 to 7 above, with `npm run release` in `kgb0255/eddy` for step 6.
